@@ -1,6 +1,6 @@
-package org.sofirobles.poointerfaces.repositorio;
+package org.sofirobles.poointerfaces.repositorio.repositorio;
 
-import org.sofirobles.poointerfaces.modelo.Cliente;
+import org.sofirobles.poointerfaces.repositorio.modelo.Cliente;
 
 import java.util.List;
 

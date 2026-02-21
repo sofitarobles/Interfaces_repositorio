@@ -1,4 +1,4 @@
-package org.sofirobles.poointerfaces.modelo;
+package org.sofirobles.poointerfaces.repositorio.modelo;
 
 import java.util.Objects;
 

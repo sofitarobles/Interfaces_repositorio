@@ -1,6 +1,8 @@
-package org.sofirobles.poointerfaces.repositorio;
+package org.sofirobles.poointerfaces.repositorio.repositorio;
 
-import org.sofirobles.poointerfaces.modelo.Cliente;
+import org.sofirobles.poointerfaces.repositorio.modelo.Cliente;
+import org.sofirobles.poointerfaces.repositorio.vista.EjemploVista;
+import org.sofirobles.poointerfaces.repositorio.vista.Vista;
 
 import java.util.List;
 
@@ -14,7 +16,10 @@ public class EjemploRepositorio {
 
         List<Cliente> clientes = repo.listar();
 
-        clientes.forEach(System.out::println);
+        System.out.println("===Ver por pantalla===");
+        Vista vista = new EjemploVista();
+        vista.mostrar(clientes);
+
         System.out.println("======paginable=======");
 
         List<Cliente> paginable = ((PaginableRepositorio) repo).listar(1, 3);

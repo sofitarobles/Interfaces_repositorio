@@ -1,12 +1,12 @@
-package org.sofirobles.poointerfaces.repositorio;
+package org.sofirobles.poointerfaces.repositorio.repositorio;
 
-import org.sofirobles.poointerfaces.modelo.Cliente;
+import org.sofirobles.poointerfaces.repositorio.modelo.Cliente;
+import org.sofirobles.poointerfaces.repositorio.vista.Vista;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
-public class ClienteListRepositorio implements CrudRepositorio, OrdenableRepositorio, PaginableRepositorio{
+public class ClienteListRepositorio implements CrudRepositorio, OrdenableRepositorio, PaginableRepositorio {
 
 
     private List <Cliente> dataSource;
@@ -34,6 +34,7 @@ public class ClienteListRepositorio implements CrudRepositorio, OrdenableReposit
 
     @Override
     public void crearCliente(Cliente cliente) {
+
         this.dataSource.add(cliente);
     }
 
@@ -81,6 +82,7 @@ public class ClienteListRepositorio implements CrudRepositorio, OrdenableReposit
 
     @Override
     public List<Cliente> listar(int desde, int hasta) {
+
         return dataSource.subList(desde, hasta);
     }
 }
