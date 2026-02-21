@@ -19,12 +19,20 @@ editar(Cliente cliente): recibe un argumento de tipo cliente y accede a su atrib
 eliminar(Integer id): recibe un objeto de tipo integer; se invoca al método remove, que requiere un argumento del mismo tipo del arreglo (Cliente). Se invoca al método porId, que usará el argumento recibido por parámetro para hallar al cliente.
 
 listar(String campo, Direccion dir): parece el método más complejo; para ordenar el arreglo con el método sort, hay que implementar la interfaz Comparator<Cliente>, que es una interfaz funcional, tiene un solo método abstracto que es el compare, que va a comparar dos objetos de tipo Cliente, y retornar un entero que indica el resultado de la comparación, el cual es tomado por el método sort para decidir “cual cliente va primero”, en relación a un orden establecido: Ese orden está dado por la dirección, ascendente o descendente, usando las constantes Direccion.ASC o Direccion.DESC .
-En el constructor del método sort, se crea, con el operador new, la clase anónima Comparator, para im
+En el constructor del método sort, se crea, con el operador new, una clase anónima para implementar la interfaz Comparator. Para simplificar el código, en lugar del operador new se puede utilizar una expresión lambda: dado que la interfaz funcional tiene un solo método abstracto, con la expresíon lambda se asume que se está implementando el método compare, y es más fácil de escribir.
+EjemploRepositorio 	Crea un repositorio del tipo más “genérico” que es la interfaz CrudRepositorio, y el objeto es el mas concreto posible, que es la clase que implementa al CrudRepositorio: ClienteListRepositorio. En el objeto creado, invoco el método crearCliente(Cliente cliente), que me pide como argumento un objeto de tipo Cliente; entonces lo creo con el operador New. Cuando creo clientes los agrego a la lista por la implementación del método.
+Creas una referencia a la lista de ClienteListRepositorio, creando una lista de tipo Cliente y asignándole la lista de ClienteListRepositorio con el método listar() que devuelve la lista.
+Luego quiero ver los clientes de la lista. Itero con un foreach. Esto podria convertirlo en un metodo? donde lo pondria? En clienteListRepositorio? pero me reduciria a clienteListRepositorio, si mañana uso SQL no puedo usarlo. Deberia tener otra interfaz que sea algo asi como “MostrarPorPantalla”?
+
+
+
 
 LAS INTERFACES
 
 CrudRepositorio agrupa los métodos del CRUD: listar(), porId(Integer id), crearCliente(Cliente Cliente), editar() y eliminar().
 OrdenableRepositorio permite ordenar objetos de tipo Cliente por algún campo (atributo) y en alguna dirección (ascendente, descendente)
 PaginableRepositorio con el método listar(int desde, int hasta), permite filtrar objetos de tipo Cliente, desde hasta, utilizando el identificador para mostrar en pantalla los seleccionados.
+
+
 
 
