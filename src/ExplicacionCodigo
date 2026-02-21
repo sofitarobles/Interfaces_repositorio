@@ -29,6 +29,7 @@ Luego quiero ver los clientes de la lista. Itero con un foreach. Esto podria con
 
 LAS INTERFACES
 
+
 CrudRepositorio agrupa los métodos del CRUD: listar(), porId(Integer id), crearCliente(Cliente Cliente), editar() y eliminar().
 OrdenableRepositorio permite ordenar objetos de tipo Cliente por algún campo (atributo) y en alguna dirección (ascendente, descendente)
 PaginableRepositorio con el método listar(int desde, int hasta), permite filtrar objetos de tipo Cliente, desde hasta, utilizando el identificador para mostrar en pantalla los seleccionados.
