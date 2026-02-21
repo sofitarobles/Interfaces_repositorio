@@ -1,0 +1,30 @@
+LAS CLASES
+
+Cliente permite crear objetos de tipo Cliente, con atributos como nombre, apellido, id; implementa métodos getter y setter para acceder y modificar estos atributos, e implementa los métodos toString y equals
+
+Direccion: Clase de tipo ENUM, almacena las constantes ASC y DESC, que se usarán para ordenar los clientes de manera ascendente o descendente.
+
+ClienteListRepositorio permite implementar TODOS los métodos de las interfaces.
+Cuando se crea un objeto del tipo ClienteListRepositorio, en el constructor se crea un atributo de instancia, al que se le asigna un ArrayList para guardar objetos de tipo Cliente.
+Implementando CrudRepositorio:
+
+listar(): devuelve la lista de clientes mencionada.
+
+porId(Integer id): recibe por argumento un entero que representa el atributo id de un cliente, lo compara con el atributo id de cada cliente del arreglo y si hay coincidencia, retorna el cliente que se corresponde con ese id.
+
+crearCliente(Cliente cliente): recibe por argumento un objeto de tipo cliente, y lo agrega al arreglo con el método add.
+
+editar(Cliente cliente): recibe un argumento de tipo cliente y accede a su atributo id para buscar en el arreglo el cliente que va a editar, a través del método porId(Integer id) y guardarlo en una variable de tipo cliente. Una vez que tiene el cliente, se modifica el cliente hallado en el arreglo, seteando los atributos nombre y apellido, mediante los proporcionados por el objeto de tipo cliente recibido por argumento.
+
+eliminar(Integer id): recibe un objeto de tipo integer; se invoca al método remove, que requiere un argumento del mismo tipo del arreglo (Cliente). Se invoca al método porId, que usará el argumento recibido por parámetro para hallar al cliente.
+
+listar(String campo, Direccion dir): parece el método más complejo; para ordenar el arreglo con el método sort, hay que implementar la interfaz Comparator<Cliente>, que es una interfaz funcional, tiene un solo método abstracto que es el compare, que va a comparar dos objetos de tipo Cliente, y retornar un entero que indica el resultado de la comparación, el cual es tomado por el método sort para decidir “cual cliente va primero”, en relación a un orden establecido: Ese orden está dado por la dirección, ascendente o descendente, usando las constantes Direccion.ASC o Direccion.DESC .
+En el constructor del método sort, se crea, con el operador new, la clase anónima Comparator, para im
+
+LAS INTERFACES
+
+CrudRepositorio agrupa los métodos del CRUD: listar(), porId(Integer id), crearCliente(Cliente Cliente), editar() y eliminar().
+OrdenableRepositorio permite ordenar objetos de tipo Cliente por algún campo (atributo) y en alguna dirección (ascendente, descendente)
+PaginableRepositorio con el método listar(int desde, int hasta), permite filtrar objetos de tipo Cliente, desde hasta, utilizando el identificador para mostrar en pantalla los seleccionados.
+
+
