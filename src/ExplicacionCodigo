@@ -25,7 +25,6 @@ Creas una referencia a la lista de ClienteListRepositorio, creando una lista de 
 Luego quiero ver los clientes de la lista. Itero con un foreach. Esto podria convertirlo en un metodo? donde lo pondria? En clienteListRepositorio? pero me reduciria a clienteListRepositorio, si mañana uso SQL no puedo usarlo. Deberia tener otra interfaz que sea algo asi como “MostrarPorPantalla”?
 
 
-
 LAS INTERFACES
 
 
